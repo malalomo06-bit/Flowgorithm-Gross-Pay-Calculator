@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌤️ Weather Dashboard</h1>
+            <p>Real-time weather information from OpenWeatherMap API</p>
+        </header>
+
+        <div class="search-section">
+            <div class="search-box">
+                <input 
+                    type="text" 
+                    id="searchInput" 
+                    placeholder="Enter city name..." 
+                    autocomplete="off"
+                >
+                <button id="searchBtn">Search</button>
+            </div>
+            <div id="errorMessage" class="error-message"></div>
+        </div>
+
+        <div class="weather-container">
+            <!-- Current Weather -->
+            <section class="current-weather">
+                <div id="loadingSpinner" class="loading-spinner">
+                    <div class="spinner"></div>
+                    <p>Loading weather data...</p>
+                </div>
+                
+                <div id="weatherContent" class="weather-content" style="display: none;">
+                    <div class="city-info">
+                        <h2 id="cityName"></h2>
+                        <p id="coordinates"></p>
+                    </div>
+
+                    <div class="main-weather">
+                        <div class="temperature-section">
+                            <div class="temperature">
+                                <span id="temp"></span>
+                                <span class="unit">°C</span>
+                            </div>
+                            <div class="weather-description">
+                                <img id="weatherIcon" src="" alt="Weather icon">
+                                <p id="description"></p>
+                            </div>
+                        </div>
+
+                        <div class="feels-like">
+                            <p>Feels Like</p>
+                            <span id="feelsLike"></span>°C
+                        </div>
+                    </div>
+
+                    <div class="weather-details">
+                        <div class="detail-item">
+                            <span class="label">Humidity</span>
+                            <span class="value" id="humidity"></span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="label">Pressure</span>
+                            <span class="value" id="pressure"></span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="label">Wind Speed</span>
+                            <span class="value" id="windSpeed"></span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="label">Visibility</span>
+                            <span class="value" id="visibility"></span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="label">UV Index</span>
+                            <span class="value" id="uvIndex"></span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="label">Sunrise</span>
+                            <span class="value" id="sunrise"></span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="label">Sunset</span>
+                            <span class="value" id="sunset"></span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="label">Cloud Coverage</span>
+                            <span class="value" id="clouds"></span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5-Day Forecast -->
+            <section class="forecast-section">
+                <h3>5-Day Forecast</h3>
+                <div id="forecastContainer" class="forecast-container"></div>
+            </section>
+        </div>
+
+        <footer>
+            <p>Data provided by <a href="https://openweathermap.org/" target="_blank">OpenWeatherMap</a></p>
+            <p>Last updated: <span id="lastUpdated"></span></p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
